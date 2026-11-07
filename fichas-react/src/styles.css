@@ -1,4 +1,4 @@
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0a0607;--panel:#150c0d;--panel2:#1f1213;--line:#3a1517;--acc:#c1121f;--acc2:#ff3b47;--text:#f3eaea;--muted:#a58f90;--glow:0 0 14px rgba(193,18,31,.25)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0c0a0b;--panel:#151213;--panel2:#1e1a1b;--line:#2d2527;--acc:#c4283a;--acc2:#ef5a6b;--text:#f3eeee;--muted:#a99fa1;--glow:0 2px 14px rgba(0,0,0,.45),0 0 0 1px rgba(196,40,58,.1)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 [data-theme=ccg]{--bg:#05070d;--panel:#0b1220;--panel2:#111c33;--line:#1d3866;--acc:#2f7bff;--acc2:#9cc4ff;--text:#f4f8ff;--muted:#8fa3c4;--glow:0 0 14px rgba(47,123,255,.22)}
 [data-theme=humano]{--bg:#050505;--panel:#0e0e0e;--panel2:#171717;--line:#2c2c2c;--acc:#f2f2f2;--acc2:#ffffff;--text:#f2f2f2;--muted:#8a8a8a;--glow:none}
@@ -250,3 +250,43 @@ nav.tabs button.on{border-left-color:var(--acc);background:var(--panel2)}
 .gttl{top:38.6%;font-size:3.8cqw}
 .gsub{top:45%;font-size:2.7cqw}
 .glb{font-size:2.8cqw}
+
+/* tema Ghoul: tons mais limpos (cinza-carvão neutro + vermelho vivo só nos destaques) */
+[data-theme=ghoul] header{border-bottom:2px solid var(--acc);box-shadow:0 6px 18px rgba(196,40,58,.16)}
+[data-theme=ghoul] .drips{--b1:#6e0d18;--b2:#b3202f;--b3:#d63a4b}
+[data-theme=ghoul] .cnt:hover,[data-theme=ghoul] .themes button:hover{border-color:var(--acc)}
+
+/* responsividade: nada pode estourar a largura da tela */
+html,body{overflow-x:hidden;max-width:100%}
+input,select,textarea{min-width:0;max-width:100%}
+textarea{width:100%}
+main,.grid>*,.card,.item>*,.add>*,.diceline>*{min-width:0}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+.add{grid-template-columns:minmax(0,1fr) auto}
+.diceline{grid-template-columns:minmax(0,1fr) auto}
+.diceline input{width:100%}
+.item{grid-template-columns:minmax(0,1fr) auto}
+.item.ph{grid-template-columns:minmax(72px,100px) minmax(0,1fr) auto}
+.item input,.item textarea{width:100%}
+.add input{width:100%}
+.dsaved>div{max-width:100%}
+.dsaved>div button:first-child{min-width:0;overflow-wrap:anywhere;text-align:left}
+.cnt span,.stat small{overflow-wrap:anywhere}
+.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:560px){.info{grid-template-columns:minmax(0,1fr)}}
+.fld{min-width:0}
+.fld input,.fld select{width:55%;min-width:0}
+h2{overflow-wrap:anywhere}
+header{padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right))}
+.themes{flex-wrap:wrap}
+.menubar b{overflow-wrap:anywhere}
+.mbox{max-width:calc(100vw - 2rem)}
+.idcard .bd{grid-template-columns:30% minmax(0,1fr) auto}
+@media(max-width:480px){.idcard .bd{grid-template-columns:34% minmax(0,1fr)}}
+.idcard .bd>*{min-width:0}
+.idcard .jp{white-space:normal;overflow-wrap:anywhere}
+.idcard .rk,.idcard .meta,.idcard .nm{overflow-wrap:anywhere;max-width:100%}
+
+/* sangue do Ghoul fica atrás do conteúdo: nunca cobre texto nem botões */
+[data-theme=ghoul] .drips{z-index:-1}
+[data-theme=ghoul] body{background:transparent}
