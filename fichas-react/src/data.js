@@ -8,7 +8,7 @@ export const FIELDS={
  ghoul:[['name','Nome'],['player','Player'],['cat','Categoria'],['idade','Idade'],['alt','Altura'],['peso','Peso'],['kagune','Kagune'],['tipo','Tipo da Kagune',['Ukaku','Koukaku','Rinkaku','Bikaku','Quimera']],['lvk','LV Kgn'],['nomeJp','Nome em japonês (opcional)'],['nasc','Data de nascimento','date'],['local','Local de nascimento'],['localAtual','Local'],['ocup','Ocupação']],
  ccg:[['name','Nome'],['player','Player'],['cat','Categoria'],['idade','Idade'],['alt','Altura'],['peso','Peso'],['patente','Patente'],['quinque','Quinque principal'],['lvq','LV Qn'],['nomeJp','Nome em japonês (opcional)'],['matricula','Matrícula'],['divisao','Divisão'],['esquadrao','Esquadrão'],['nasc','Data de nascimento','date'],['local','Local de nascimento'],['sangue','Tipo sanguíneo',BLOOD],['situacao','Situação',SITU]],
  humano:[['name','Nome'],['player','Player'],['cat','Categoria'],['idade','Idade'],['alt','Altura'],['peso','Peso'],['prof','Profissão'],['local','Local de nascimento']]};
-export const STATS={base:['Força','Defesa','Velocidade','Auto Controle'],ghoul:['Kagune','DEF Kagune','Fome'],ccg:['Quinque'],humano:[]};
+export const STATS={base:['Força','Defesa','Velocidade','Auto Controle'],ghoul:['Kagune','Fome'],ccg:['Quinque'],humano:[]};
 export const LISTS=['equip','acess','kag','pas','hab','npc','anot'];
 export const LABEL={equip:'Equipamentos',acess:'Acessórios',kag:'Kagune/Quinque',pas:'Passivas',hab:'Habilidades especiais',npc:'NPCs',anot:'Anotações'};
 export const PH=['acess','kag','npc']; // listas com foto

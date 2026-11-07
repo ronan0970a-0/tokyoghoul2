@@ -290,3 +290,94 @@ header{padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,e
 /* sangue do Ghoul fica atrás do conteúdo: nunca cobre texto nem botões */
 [data-theme=ghoul] .drips{z-index:-1}
 [data-theme=ghoul] body{background:transparent}
+
+/* ================= Design v3: visual mais refinado (mantém o tema vermelho) ================= */
+:root{--r:14px;--r-sm:10px;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Noto Serif JP',Georgia,serif;--ring:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent);--acc-soft:color-mix(in srgb,var(--acc) 88%,#fff)}
+html{background:radial-gradient(1000px 440px at 50% -90px,color-mix(in srgb,var(--acc) 17%,transparent),transparent 72%) no-repeat,var(--bg);background-attachment:fixed}
+body{background:transparent;font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+
+/* cabeçalho */
+header{min-height:56px;background:color-mix(in srgb,var(--bg) 93%,transparent);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border-bottom:1px solid var(--line)}
+[data-theme=ghoul] header{border-bottom:1px solid color-mix(in srgb,var(--acc) 50%,var(--line));box-shadow:0 12px 32px -14px rgba(196,40,58,.38)}
+h1{font:900 1.1rem var(--serif);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center}
+h1::before{content:"";width:.55em;height:.55em;margin-right:.7em;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+header .themes{gap:0;padding:3px;background:var(--panel);border:1px solid var(--line);border-radius:999px}
+.themes button{border:1px solid var(--line);border-radius:var(--r-sm);color:var(--muted);font-weight:600;font-size:.85rem;transition:background .2s,color .2s,box-shadow .2s}
+header .themes button{border:0;border-radius:999px;background:transparent;padding:.4rem 1rem}
+.themes button:hover{color:var(--text)}
+.themes button.on{background:linear-gradient(180deg,var(--acc-soft),var(--acc));color:#fff;box-shadow:0 4px 14px -4px var(--acc)}
+.card.themes button.on{border-color:var(--acc)}
+
+/* conteúdo */
+main{padding:1.4rem 1rem 3rem;animation:fadein .4s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font:900 clamp(1.5rem,3.6vw,2.1rem) var(--serif);letter-spacing:.03em;line-height:1.2}
+h3{font:700 .85rem var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.card{background:linear-gradient(180deg,color-mix(in srgb,var(--panel2) 60%,var(--panel)),var(--panel));border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px -22px rgba(0,0,0,.9);padding:1.15rem}
+.empty{border:1px dashed var(--line);border-radius:var(--r);margin-top:.8rem;color:var(--muted)}
+
+/* seletor de seções */
+.menubar{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:.45rem .6rem;gap:.8rem}
+.burger{width:40px;height:40px;border:0;border-radius:var(--r-sm);background:var(--panel2);transition:background .15s}
+.burger:hover{background:color-mix(in srgb,var(--acc) 25%,var(--panel2))}
+.menubar b{font:900 1.05rem var(--serif);letter-spacing:.05em}
+nav.tabs{background:linear-gradient(180deg,var(--panel),var(--bg));border-right:1px solid var(--line);box-shadow:24px 0 60px -24px rgba(0,0,0,.9);gap:.2rem;padding-left:.7rem;padding-right:.7rem}
+nav.tabs button{border:0;border-radius:var(--r-sm);padding:.8rem 1rem;color:var(--muted);font-weight:500;transition:background .15s,color .15s}
+nav.tabs button:hover{background:var(--panel2);color:var(--text)}
+nav.tabs button.on{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 28%,transparent),transparent);color:var(--text);font-weight:700;box-shadow:inset 3px 0 0 var(--acc)}
+.scrim{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+
+/* contadores */
+.cnt{background:var(--panel);border-radius:var(--r);padding:1rem .5rem;transition:transform .15s,border-color .15s,box-shadow .15s}
+.cnt:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 10px 24px -14px var(--acc)}
+.cnt b{font:900 1.8rem var(--serif)}
+.cnt span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* campos e botões */
+input:not([type=checkbox]):not([type=range]):not([type=color]):not([type=file]),textarea,select{border-radius:var(--r-sm);transition:border-color .15s,box-shadow .15s}
+input:not([type=checkbox]):not([type=range]):not([type=color]):focus-visible,textarea:focus-visible,select:focus-visible{outline:none;border-color:var(--acc);box-shadow:var(--ring)}
+::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
+.add button,.rollbtn,.mbtn.pri{background:linear-gradient(180deg,var(--acc-soft),var(--acc) 60%,color-mix(in srgb,var(--acc) 80%,#000));border:0;border-radius:var(--r-sm);box-shadow:0 8px 18px -10px var(--acc);font-weight:700;transition:transform .12s,filter .12s}
+.add button:hover,.rollbtn:hover,.mbtn.pri:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.add button:active,.rollbtn:active{transform:none}
+.del,.mbtn,.adjbtn,.pin,.dchips button,.dsaved button,.dchips-clear,.stat button{border-radius:var(--r-sm);transition:border-color .15s,background .15s,color .15s}
+.del:hover,.mbtn:hover,.dchips button:hover,.dsaved button:hover,.stat button:hover{border-color:var(--acc)}
+.item{border-radius:var(--r);background:linear-gradient(180deg,var(--panel2),color-mix(in srgb,var(--panel2) 70%,var(--panel)));transition:border-color .15s}
+.item:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.photo{border-radius:12px;box-shadow:0 12px 26px -16px rgba(0,0,0,.9)}
+.ithumb{border-radius:10px}
+.modal{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.mbox{border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.9)}
+.rr.big{background:color-mix(in srgb,var(--acc) 9%,var(--panel))}
+
+/* sangue do Ghoul: gota com brilho, alinhada ao cabeçalho */
+.drips span{top:calc(env(safe-area-inset-top,0px) + 56px);background:linear-gradient(90deg,var(--b1,#6e0d18),var(--b2,#b3202f) 42%,var(--b3,#d63a4b) 58%,var(--b2,#b3202f));filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+@media(prefers-reduced-motion:reduce){main{animation:none}.cnt:hover{transform:none}}
+@media(max-width:560px){h1{font-size:.95rem;letter-spacing:.12em}main{padding-top:1rem}.card{padding:1rem}}
+
+/* campos da ficha como caixas suaves (em vez de sublinhado) */
+.fld input,.fld select{background:color-mix(in srgb,var(--bg) 55%,var(--panel2));border:1px solid transparent;border-radius:8px;padding:.35rem .6rem;transition:border-color .15s,background .15s}
+.fld input:hover,.fld select:hover{border-color:var(--line)}
+.fld input:focus,.fld select:focus{border-color:var(--acc);background:var(--panel2)}
+.fld input[readonly]{opacity:.75}
+/* aviso "Salvando… / Salvo ✓" como etiqueta flutuante (não mexe no cabeçalho) */
+header>span{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:25;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;box-shadow:0 8px 24px -10px #000;pointer-events:none}
+header>span:empty{display:none}
+/* cabeçalho em uma linha no celular */
+@media(max-width:560px){
+  header{gap:.5rem;padding:.5rem .75rem;justify-content:space-between;flex-wrap:nowrap}
+  header .themes button{padding:.35rem .7rem;font-size:.8rem}
+  h1{font-size:.85rem;letter-spacing:.1em}
+  h1::before{margin-right:.5em}
+  header .del{padding:0 .65rem!important;font-size:.8rem;height:32px}
+}
+@media(max-width:360px){h1{font-size:0}h1::before{margin:0;width:.9rem;height:.9rem}}
+
+/* correções: o menu lateral fica acima do cabeçalho e o aviso de salvamento fica fixo na tela */
+main{animation:fadein .4s ease}
+header{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 93%,transparent);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+@media(max-width:560px){.drips span:nth-child(odd){display:none}} /* menos gotas em telas pequenas */
