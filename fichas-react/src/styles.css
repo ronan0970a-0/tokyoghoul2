@@ -381,3 +381,10 @@ main{animation:fadein .4s ease}
 header{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 header::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 93%,transparent);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
 @media(max-width:560px){.drips span:nth-child(odd){display:none}} /* menos gotas em telas pequenas */
+
+/* fotos: posicionamento à prova de navegadores (evita imagem "branca" ou colapsada) */
+:root{color-scheme:dark}
+.fit{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ithumb,.idcard .ph,.qk .chip .t,.adjframe,.photo{position:relative;isolation:isolate}
+.fitbad{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:.2rem;font-size:.6rem;line-height:1.2;color:var(--muted);background:var(--panel)}
+@supports not (color:color-mix(in srgb,red,blue)){:root{--acc-soft:var(--acc2)}}

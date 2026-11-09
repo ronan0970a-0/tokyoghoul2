@@ -3,7 +3,12 @@ import {useEffect,useRef,useState} from 'react';
 export const ASPECT=0.7; // largura/altura do quadro de foto (fichas e cartões)
 
 // Foto que preenche o quadro (cover) com zoom e deslocamento opcionais: adj={x,y,z}
-export const Fit=({src,adj})=><img className="fit" src={src} alt="" draggable="false" style={adj?{transform:`translate(${adj.x}%,${adj.y}%) scale(${adj.z})`}:undefined}/>;
+export function Fit({src,adj}){
+  const [bad,setBad]=useState(false);
+  useEffect(()=>setBad(false),[src]);
+  if(bad)return <span className="fitbad">Foto inválida: envie de novo</span>;
+  return <img className="fit" src={src} alt="" decoding="async" draggable="false" onError={()=>setBad(true)} style={adj?{transform:`translate(${adj.x}%,${adj.y}%) scale(${adj.z})`}:undefined}/>;
+}
 
 // deslocamento máximo (em % do quadro) para a foto sempre cobrir o quadro
 const lim=(ia,z)=>{const ox=ia>ASPECT?ia/ASPECT:1,oy=ia>ASPECT?1:ASPECT/ia;return [(ox*z-1)/2*100,(oy*z-1)/2*100]};

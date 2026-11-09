@@ -24,4 +24,32 @@ export const fieldsFor=(t,c)=>agt(t,c)?[...FIELDS.ghoul,...CF.filter(x=>!FIELDS.
 export const statsFor=(t,c)=>[...STATS.base,...STATS[t],...(hyb(t,c)?STATS.ghoul:[]),...(agt(t,c)?STATS.ccg:[])];
 export const barsFor=(t,c)=>t==='ghoul'||hyb(t,c)?['HP','Sanidade','Fome']:['HP','Sanidade'];
 export const blank=()=>({name:'Novo personagem',f:{},stats:{},bars:{},hist:'',img1:'',img2:'',cap2:'',...Object.fromEntries(LISTS.map(k=>[k,[]]))});
-export const resize=(file,w)=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,w/im.width),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.75))};im.src=r.result};r.readAsDataURL(file)});
+// Redimensiona e comprime a foto com segurança (fotos grandes de celular, EXIF, PNG transparente).
+// Tenta dois métodos de decodificação e descarta resultados em branco. Retorna null se nada funcionar.
+export async function resize(file,w){
+  const draw=(src,sw,sh)=>{
+    const s=Math.min(1,w/sw),cw=Math.max(1,Math.round(sw*s)),ch=Math.max(1,Math.round(sh*s));
+    const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;
+    const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cw,ch);x.imageSmoothingQuality='high';x.drawImage(src,0,0,cw,ch);
+    return cv;
+  };
+  const blank=cv=>{ // tela toda branca/preta = o aparelho falhou ao desenhar
+    try{const n=24,t=document.createElement('canvas');t.width=t.height=n;const c=t.getContext('2d');c.drawImage(cv,0,0,n,n);
+      const d=c.getImageData(0,0,n,n).data;let lo=255,hi=0;
+      for(let i=0;i<d.length;i+=4){const v=(d[i]+d[i+1]+d[i+2])/3;if(v<lo)lo=v;if(v>hi)hi=v}
+      return hi-lo<3&&(hi>250||hi<5);
+    }catch{return false}
+  };
+  const tries=[
+    async()=>{const bm=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(file));const cv=draw(bm,bm.width,bm.height);bm.close&&bm.close();return cv},
+    async()=>{const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();return draw(im,im.naturalWidth||im.width,im.naturalHeight||im.height)}finally{URL.revokeObjectURL(url)}},
+  ];
+  for(const t of tries){
+    try{const cv=await t();if(!blank(cv)){const u=cv.toDataURL('image/jpeg',.85);if(u.length>500)return u}}catch{}
+  }
+  if(file.size<700000){ // último recurso: usa o arquivo original se for pequeno
+    const u=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>res(null);r.readAsDataURL(file)});
+    if(u)return u;
+  }
+  return null;
+}

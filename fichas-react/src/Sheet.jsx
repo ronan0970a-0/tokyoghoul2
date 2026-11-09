@@ -8,7 +8,7 @@ import {Fit,PhotoAdjust} from './PhotoAdjust';
 function Pic({src,adj,cls,w,onPick}){
   return <label className={cls}>
     {src?<Fit src={src} adj={adj}/>:'Sem foto'}
-    <input type="file" accept="image/*" hidden onChange={async e=>{const f=e.target.files[0];if(f)onPick(await resize(f,w))}}/>
+    <input type="file" accept="image/*" hidden onChange={async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const v=await resize(f,w);if(v)onPick(v);else alert('Não consegui processar esta foto neste aparelho. Tente outra imagem (JPG ou PNG) ou um print dela.')}}/>
   </label>;
 }
 
