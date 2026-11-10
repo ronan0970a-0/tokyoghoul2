@@ -388,3 +388,96 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:color-
 .ithumb,.idcard .ph,.qk .chip .t,.adjframe,.photo{position:relative;isolation:isolate}
 .fitbad{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:.2rem;font-size:.6rem;line-height:1.2;color:var(--muted);background:var(--panel)}
 @supports not (color:color-mix(in srgb,red,blue)){:root{--acc-soft:var(--acc2)}}
+
+/* ================= Novidades ================= */
+[data-drips=off] .drips{display:none!important}
+.del.icon{width:32px!important;padding:0!important}
+.del.icon[aria-pressed=false]{opacity:.4}
+fieldset.ro{border:0;margin:0;padding:0;min-width:0}
+fieldset.ro:disabled .photo,fieldset.ro:disabled .ithumb{cursor:default}
+
+/* capa */
+.cover{position:relative;max-width:760px;margin:0 auto;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;box-shadow:0 20px 50px -24px #000}
+.cover.slim{aspect-ratio:21/6;margin-bottom:1rem}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.coverfade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--bg))}
+.authcard{margin-top:-2.5rem}
+
+/* aviso de conflito e avisos rápidos (toasts) */
+.banner{position:sticky;top:64px;z-index:18;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;background:var(--panel);border:1px solid var(--acc);border-radius:var(--r);padding:.7rem 1rem;margin-bottom:1rem;box-shadow:0 10px 30px -12px #000}
+.banner b{flex:1 1 220px}
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(4.2rem + env(safe-area-inset-bottom,0px));z-index:70;display:grid;gap:.5rem;width:min(420px,calc(100vw - 1.5rem));pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:.8rem;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:.6rem .9rem;box-shadow:0 18px 40px -14px #000;animation:fadein .25s ease;cursor:pointer}
+.toast .rr{margin:0;border:0;padding:0;background:none;box-shadow:none;animation:none;width:100%}
+.toast .rr.big .rt{font-size:2rem}
+.toast .mbtn{cursor:pointer}
+
+/* rolar direto do atributo */
+.shead{display:flex;justify-content:space-between;align-items:center;gap:.4rem}
+.rbtn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.1rem .45rem;font-size:.7rem;font-weight:700;color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s}
+.rbtn:hover{border-color:var(--acc);color:var(--text)}
+
+/* listas: reordenar, buscar, evolução */
+.ctl{display:flex;gap:.25rem;align-items:flex-start}
+.ctl .del{width:28px;height:28px;font-size:.65rem}
+.ctl .del:disabled{opacity:.3;cursor:default}
+.lsearch{width:100%;margin-top:.8rem}
+.evo{grid-column:2/-1;display:grid;grid-template-columns:90px minmax(0,1fr);gap:.5rem}
+.evo label{display:grid;gap:.2rem;font-size:.75rem;color:var(--muted)}
+.evo input{width:100%}
+
+/* menu lateral: ações da ficha */
+.navact{margin-top:auto;border-top:1px solid var(--line);padding-top:.6rem;display:flex;flex-direction:column;gap:.2rem}
+
+/* nível, experiência e condições */
+.lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.8rem}
+.lvl label{display:grid;gap:.25rem;font-size:.75rem;color:var(--muted)}
+.lvl input{width:100%}
+.xpbar{position:relative;height:22px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.xpbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 70%,#000),var(--acc));transition:width .3s}
+.xpbar em{position:relative;display:block;text-align:center;font-style:normal;font-size:.75rem;line-height:20px;font-weight:700;text-shadow:0 1px 2px #000}
+.levelup{background:linear-gradient(180deg,var(--acc-soft),var(--acc))!important;color:#fff!important;border-color:var(--acc)!important;font-weight:700}
+.cond{display:flex;flex-wrap:wrap;gap:.4rem}
+.cond button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;cursor:pointer;color:var(--muted);transition:all .15s}
+.cond button:hover{border-color:var(--acc);color:var(--text)}
+.cond button.on{background:color-mix(in srgb,var(--acc) 22%,var(--panel2));border-color:var(--acc);color:var(--text);font-weight:600}
+.cpills{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.cpills span{background:color-mix(in srgb,var(--acc) 20%,var(--panel2));border:1px solid color-mix(in srgb,var(--acc) 55%,var(--line));border-radius:999px;padding:.2rem .7rem;font-size:.8rem;font-weight:600}
+
+/* ações dos cartões */
+.cardact{display:flex;gap:.5rem;margin-top:.6rem}
+.cardact button{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:.45rem;cursor:pointer;font-size:.82rem;color:var(--muted);transition:border-color .15s,color .15s}
+.cardact button:hover{border-color:var(--acc);color:var(--text)}
+
+/* painel do mestre */
+.mscope{display:flex;flex-wrap:wrap;gap:.4rem}
+.cbtop{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.cbtop>div{flex:1 1 110px;display:grid}
+.cbtop small{color:var(--muted);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.cbtop b{font:900 1.3rem var(--serif);overflow-wrap:anywhere}
+.cbtop .rollbtn{padding:.6rem 1.1rem}
+.cbchar.turn{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 14px 34px -18px var(--acc)}
+.cbhead{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;margin-bottom:.6rem}
+.cbhead b{flex:1 1 140px;overflow-wrap:anywhere}
+.cbhead small{color:var(--muted)}
+.cbhead label{display:flex;gap:.4rem;align-items:center;font-size:.75rem;color:var(--muted)}
+.cbhead input{width:4rem}
+.cbbar{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:.6rem;align-items:center;margin-top:.4rem;font-size:.82rem}
+@media(max-width:560px){.cbbar{grid-template-columns:minmax(0,1fr) auto}.cbbar>span{grid-column:1/-1}}
+.cbbtns{display:flex;gap:.25rem}
+.cbbtns button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.3rem .5rem;cursor:pointer;min-width:34px}
+.cbbtns button:hover{border-color:var(--acc)}
+
+/* impressão do cartão (Imprimir / PDF) */
+@media print{
+  body.print-card *{visibility:hidden!important}
+  body.print-card .print-target,body.print-card .print-target *{visibility:visible!important}
+  body.print-card .print-target{position:fixed!important;left:0;top:0;width:100%!important;max-width:560px;margin:0}
+  html{background:#fff!important}
+  @page{margin:12mm}
+}
+.evo{grid-template-columns:minmax(0,90px) minmax(0,1fr)}
+@media(max-width:440px){.evo{grid-template-columns:minmax(0,1fr)}}
+.add button{padding:.6rem 1rem;min-height:40px}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:.55rem .7rem}
+select option{background:var(--panel);color:var(--text)}

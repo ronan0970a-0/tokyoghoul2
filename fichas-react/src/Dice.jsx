@@ -1,10 +1,9 @@
 import {useState} from 'react';
-import {roll} from './rollDice';
 import {statsFor} from './data';
 
 const QUICK=[4,6,8,10,12,20,100];
 
-function Result({r,big}){
+export function Result({r,big}){
   return <div className={'rr'+(big?' big':'')}>
     <div className="rt">{r.total}{r.flag&&<span className={'flag '+r.flag}>{r.flag==='crit'?'CRÍTICO!':'FALHA CRÍTICA'}</span>}</div>
     <div className="rb"><b>{r.label||r.expr}</b>
@@ -15,14 +14,11 @@ function Result({r,big}){
   </div>;
 }
 
-export default function Dice({c,theme,set,hist,setHist}){
+export default function Dice({c,theme,set,hist,setHist,doRoll}){
   const [expr,setExpr]=useState('1d20'),[err,setErr]=useState(''),[nome,setNome]=useState('');
   const stats=Object.fromEntries(statsFor(theme,c).map(n=>[n,c.stats[n]??0]));
   const saved=c.dados||[];
-  const go=(e,label)=>{
-    try{const r=roll(e,stats);setErr('');setHist(h=>[{...r,label},...h].slice(0,30))}
-    catch(x){setErr(x.message)}
-  };
+  const go=(e,label)=>{try{doRoll(e,label);setErr('')}catch(x){setErr(x.message)}};
   const add=t=>setExpr(e=>e.trim()?e.trim()+'+'+t:t);
   const save=()=>{if(!expr.trim()||!nome.trim())return;set({dados:[...saved,{n:nome.trim(),e:expr.trim()}]});setNome('')};
   return <>

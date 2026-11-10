@@ -15,6 +15,7 @@ const lim=(ia,z)=>{const ox=ia>ASPECT?ia/ASPECT:1,oy=ia>ASPECT?1:ASPECT/ia;retur
 
 export function PhotoAdjust({src,adj,onSave,onClose}){
   const [a,setA]=useState(adj||{x:0,y:0,z:1}),[ia,setIa]=useState(ASPECT),drag=useRef(null);
+  useEffect(()=>{const f=e=>e.key==='Escape'&&onClose();window.addEventListener('keydown',f);return ()=>window.removeEventListener('keydown',f)},[onClose]);
   useEffect(()=>{const im=new Image();im.onload=()=>setIa(im.naturalWidth/im.naturalHeight);im.src=src},[src]);
   const clamp=(x,y,z)=>{const [mx,my]=lim(ia,z);return {x:Math.max(-mx,Math.min(mx,x)),y:Math.max(-my,Math.min(my,y)),z}};
   const down=e=>{e.currentTarget.setPointerCapture(e.pointerId);drag.current={px:e.clientX,py:e.clientY,x:a.x,y:a.y}};
@@ -25,7 +26,7 @@ export function PhotoAdjust({src,adj,onSave,onClose}){
   };
   const up=()=>{drag.current=null};
   const reset=a.x===0&&a.y===0&&a.z===1;
-  return <div className="modal" onClick={onClose}>
+  return <div className="modal" onClick={onClose} role="dialog" aria-modal="true" aria-label="Ajustar foto">
     <div className="mbox" onClick={e=>e.stopPropagation()}>
       <h3 style={{margin:'0 0 .3rem'}}>Ajustar foto</h3>
       <small className="hint">Arraste a foto para mover e use o zoom para aproximar.</small>
