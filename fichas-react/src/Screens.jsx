@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {sb} from './supabase';
 import {TH} from './data';
-import capa from './assets/capa.jpg';
+import capa from './assets/capa-larga.jpg';
 
 export function Cover({slim}){
   return <div className={'cover'+(slim?' slim':'')}><img src={capa} alt="Tokyo Ghoul: capa do aplicativo" decoding="async"/><div className="coverfade"/></div>;
@@ -20,13 +20,13 @@ export function Auth(){
     const {error}=await sb.auth.resetPasswordForEmail(em.trim(),{redirectTo:location.origin});
     setMsg(error?error.message:'Se esse e-mail tiver conta, enviamos um link para criar uma nova senha.');
   };
-  return <><Cover/><div className="card authcard" style={{maxWidth:380,margin:'-2.5rem auto 3rem',position:'relative'}}>
+  return <><Cover/><div className="card authcard" style={{maxWidth:380,margin:'-1.2rem auto 3rem',position:'relative'}}>
     <h2>Entrar</h2>
     <div className="add" style={{gridTemplateColumns:'1fr',marginTop:'1rem'}}>
       <input type="email" placeholder="E-mail" autoComplete="email" value={em} onChange={e=>setEm(e.target.value)}/>
       <input type="password" placeholder="Senha (mín. 6)" autoComplete="current-password" value={pw} onChange={e=>setPw(e.target.value)} onKeyDown={e=>e.key==='Enter'&&go('login')}/>
       <button onClick={()=>go('login')}>Entrar</button>
-      <button style={{background:'var(--panel2)',color:'var(--text)'}} onClick={()=>go('signup')}>Criar conta</button>
+      <button className="sec" onClick={()=>go('signup')}>Criar conta</button>
     </div>
     <p style={{marginBottom:0}}><a href="#" onClick={e=>{e.preventDefault();forgot()}} style={{color:'var(--muted)',fontSize:'.9rem'}}>Esqueci minha senha</a></p>
     <p role="status" style={{color:'var(--muted)'}}>{msg}</p>

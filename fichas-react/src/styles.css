@@ -481,3 +481,14 @@ fieldset.ro:disabled .photo,fieldset.ro:disabled .ithumb{cursor:default}
 .add button{padding:.6rem 1rem;min-height:40px}
 select{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:.55rem .7rem}
 select option{background:var(--panel);color:var(--text)}
+
+/* capa em formato de faixa (3:1) */
+.cover{max-width:1100px;aspect-ratio:3/1}
+.cover.slim{aspect-ratio:3/1;max-height:240px}
+.cover img{object-position:50% 50%}
+.coverfade{background:linear-gradient(180deg,transparent 55%,var(--bg))}
+@media(max-width:560px){.cover,.cover.slim{aspect-ratio:2/1}}
+
+.add button.sec{background:var(--panel2);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.add button.sec:hover{border-color:var(--acc)}
+.authcard{margin-top:-1.2rem}
